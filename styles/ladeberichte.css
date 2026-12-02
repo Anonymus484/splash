@@ -1,0 +1,8 @@
+#splash-ladeberichte table { margin: 0.5rem 0; font-size: var(--font-size-13, 13px); }
+#splash-ladeberichte th { text-align: left; white-space: nowrap; }
+#splash-ladeberichte td { white-space: nowrap; }
+#splash-ladeberichte td:nth-child(5) { white-space: normal; min-width: 12rem; }
+#splash-ladeberichte .window-content { overflow-x: auto; }
+#splash-ladeberichte td[title]:not([title=""]) { text-decoration: underline dotted; cursor: help; }
+#splash-ladeberichte td.leer { opacity: 0.6; font-style: italic; }
+#splash-ladeberichte tr.auffaellig td { color: var(--color-level-error, #c33); }

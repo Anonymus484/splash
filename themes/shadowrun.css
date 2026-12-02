@@ -1,0 +1,15 @@
+#splash .titel {
+  font-family: "Bruno Ace SC", sans-serif;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--akzent) 67%, transparent), 2px 0 #ff2bd6, -2px 0 var(--akzent);
+  animation: splash-glitch 3.7s steps(1) infinite;
+}
+@keyframes splash-glitch {
+  0%, 100% { transform: none; }
+  92% { transform: translate(3px, -1px) skewX(-8deg); }
+  94% { transform: translate(-2px, 1px); }
+  96% { transform: none; }
+}
+#splash .untertitel { font-family: monospace; letter-spacing: 0.4em; text-indent: 0.4em; }
+#splash .untertitel::after { content: "_"; animation: splash-blinken 1s steps(1) infinite; }

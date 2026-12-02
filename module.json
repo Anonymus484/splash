@@ -1,0 +1,39 @@
+{
+  "id": "splash",
+  "title": "Splash",
+  "description": "Ladebildschirm mit Phasen-Anzeige und optionaler Ladeanalyse in der Konsole",
+  "authors": [
+    {
+      "name": "Anonymus484",
+      "url": "https://github.com/Anonymus484"
+    }
+  ],
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "library": true,
+  "scripts": [
+    "scripts/frueh.js"
+  ],
+  "esmodules": [
+    "scripts/splash.js",
+    "scripts/spielleiter-laedt.js",
+    "scripts/ladeberichte.js",
+    "scripts/schriften-vorladen.js",
+    "scripts/baum-bei-bedarf.js",
+    "scripts/templates-vorladen.js",
+    "scripts/fenster-behalten.js",
+    "scripts/fenster-sperre.js"
+  ],
+  "styles": [
+    "styles/spielleiter-laedt.css",
+    "styles/ladeberichte.css",
+    "styles/fenster-sperre.css"
+  ],
+  "socket": true,
+  "url": "https://github.com/Anonymus484/splash",
+  "manifest": "https://github.com/Anonymus484/splash/releases/latest/download/module.json",
+  "download": "https://github.com/Anonymus484/splash/releases/download/v1.0.0/module.zip"
+}

@@ -1,0 +1,215 @@
+#splash {
+  --akzent: #ff8c3a;
+  --akzent-dunkel: #2a1a10;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  overflow: hidden;
+  color: var(--akzent);
+  font: 600 1.2rem/1.4 "Signika", sans-serif;
+  background: radial-gradient(ellipse at center, var(--akzent-dunkel) 0%, #050505 70%);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+#splash.mit-bild {
+  background: radial-gradient(ellipse at center, rgba(5, 5, 5, 0.45) 0%, rgba(5, 5, 5, 0.88) 75%), var(--bild) center / cover no-repeat, #050505;
+}
+#splash.ohne-crt::before { display: none; }
+#splash.ohne-saetze .text { visibility: hidden; }
+#splash.weg { opacity: 0; transform: scale(1.04); }
+
+#splash::before,
+#splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#splash::before {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+  animation: splash-flackern 5s steps(1) infinite;
+}
+#splash::after {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.85) 100%);
+}
+@keyframes splash-flackern {
+  0%, 100% { opacity: 1; }
+  91% { opacity: 0.75; }
+  93% { opacity: 1; }
+  96% { opacity: 0.85; }
+}
+
+#splash .staub { position: absolute; inset: 0; }
+#splash .staub i {
+  position: absolute;
+  bottom: -10px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--akzent);
+  box-shadow: 0 0 6px var(--akzent);
+  opacity: 0;
+  animation: splash-steigen var(--d) linear var(--v) infinite;
+}
+@keyframes splash-steigen {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 0.7; }
+  100% { transform: translate(var(--x), -105vh); opacity: 0; }
+}
+
+#splash .zeichen {
+  position: relative;
+  width: clamp(110px, 16vmin, 190px);
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--akzent) 67%, transparent));
+  animation: splash-puls 2.4s ease-in-out infinite;
+}
+#splash .zeichen svg { display: block; width: 100%; animation: splash-drehen 14s linear infinite; }
+#splash .zeichen svg { fill: var(--akzent); }
+#splash .zeichen .auge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+#splash .auge canvas { position: absolute; display: block; }
+#splash .auge .deckel { inset: 0; width: 100%; height: 100%; }
+#splash .auge .maske { position: absolute; inset: 0; background: #050505; clip-path: inset(50%); }
+#splash .auge .kegel,
+#splash .auge .wirbel { inset: 28.4%; width: 43.2%; height: 43.2%; will-change: transform; }
+#splash .auge .kegel { animation: splash-drehen 6.3s linear infinite; }
+#splash .auge .wirbel { animation: splash-drehen 4.5s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) {
+  #splash .auge .kegel,
+  #splash .auge .wirbel { animation: none; }
+}
+@keyframes splash-drehen { to { transform: rotate(360deg); } }
+@keyframes splash-puls {
+  0%, 100% { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--akzent) 40%, transparent)); }
+  50%      { filter: drop-shadow(0 0 26px color-mix(in srgb, var(--akzent) 87%, transparent)); }
+}
+
+#splash .titel {
+  margin: 0;
+  font-size: clamp(1.6rem, 4.5vmin, 3rem);
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--akzent) 67%, transparent), 0 0 30px color-mix(in srgb, var(--akzent) 33%, transparent);
+}
+#splash .untertitel {
+  margin-top: -0.8rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  opacity: 0.55;
+}
+
+#splash .balken {
+  position: relative;
+  width: min(420px, 70vw);
+  height: 10px;
+  border: 1px solid color-mix(in srgb, var(--akzent) 60%, transparent);
+  background: color-mix(in srgb, var(--akzent-dunkel) 60%, #000);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--akzent) 20%, transparent) inset;
+}
+#splash .balken b {
+  display: block;
+  height: 100%;
+  width: var(--fortschritt, 0%);
+  background: repeating-linear-gradient(-45deg, var(--akzent) 0 8px, color-mix(in srgb, var(--akzent) 60%, #000) 8px 16px);
+  background-size: 22.6px 100%;
+  box-shadow: 0 0 10px var(--akzent);
+  transition: width 0.6s ease-out;
+  animation: splash-streifen 0.8s linear infinite;
+}
+@keyframes splash-streifen { to { background-position: 22.6px 0; } }
+#splash .prozent { margin-top: -0.6rem; font-size: 0.8rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+#splash .text {
+  min-height: 1.6em;
+  text-align: center;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--akzent) 67%, transparent);
+  font-family: "Signika", "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  transition: opacity 0.4s ease;
+}
+#splash .text.aus { opacity: 0; }
+
+#splash .protokoll {
+  position: absolute;
+  left: 2rem;
+  bottom: 1.5rem;
+  max-width: calc(100vw - 4rem);
+  font: 0.8rem/1.6 monospace;
+}
+#splash .zeile { display: flex; gap: 0.8em; white-space: nowrap; }
+#splash .zeile .marke { width: 3em; }
+#splash .zeile .name { min-width: 15em; }
+#splash .zeile .detail { opacity: 0.6; overflow: hidden; text-overflow: ellipsis; }
+#splash .zeile.wartet { opacity: 0.3; }
+#splash .zeile.fertig { opacity: 0.75; }
+#splash .zeile.laeuft { opacity: 1; text-shadow: 0 0 8px color-mix(in srgb, var(--akzent) 67%, transparent); }
+#splash .zeile.laeuft .marke { animation: splash-blinken 1s steps(1) infinite; }
+@keyframes splash-blinken { 50% { opacity: 0.2; } }
+#splash .aktuell {
+  margin-top: 0.5rem;
+  max-width: 60ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash *, #splash::before { animation: none !important; }
+}
+
+#splash .hinweis {
+  max-width: min(520px, 80vw);
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+  opacity: 0.45;
+}
+
+#splash.hakt { pointer-events: auto; }
+#splash .fehler {
+  position: relative;
+  z-index: 1;
+  max-width: min(640px, 90vw);
+  margin-top: 0.4rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--akzent);
+  background: rgba(5, 5, 5, 0.85);
+  font-size: 0.85rem;
+  text-align: center;
+}
+#splash .fehler p { margin: 0.4rem 0; opacity: 0.7; }
+#splash .fehler ul {
+  margin: 0.6rem 0;
+  padding-left: 1.2em;
+  font: 0.75rem/1.5 monospace;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#splash .fehler li.mehr { list-style: none; opacity: 0.6; }
+#splash .fehler button {
+  display: block;
+  width: auto;
+  margin: 0.4rem auto 0;
+  padding: 0.3rem 1.2rem;
+  font: inherit;
+  color: var(--akzent);
+  background: transparent;
+  border: 1px solid var(--akzent);
+  cursor: pointer;
+}
+#splash .fehler button:hover { background: color-mix(in srgb, var(--akzent) 20%, transparent); }

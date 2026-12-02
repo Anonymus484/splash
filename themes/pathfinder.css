@@ -1,0 +1,13 @@
+#splash .titel {
+  font-family: "Modesto Condensed", serif;
+  font-size: clamp(2.2rem, 6.5vmin, 4.2rem);
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  background: linear-gradient(180deg, #fff3c4 0%, var(--akzent) 55%, #9a6a1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--akzent) 45%, transparent));
+}
+#splash .untertitel { font-family: "Amiri", serif; font-style: italic; letter-spacing: 0.3em; text-indent: 0.3em; }

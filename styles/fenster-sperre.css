@@ -1,0 +1,4 @@
+.window-header > .splash-esc-sperre { opacity: 0.6; }
+.window-header > .splash-esc-sperre:hover,
+.window-header > .splash-esc-sperre.aktiv { opacity: 1; }
+.window-header > .splash-esc-sperre.aktiv { color: var(--color-warm-2, #ee9b3a); }
